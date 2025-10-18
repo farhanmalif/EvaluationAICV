@@ -1,7 +1,7 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version '3.5.6'
-	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.springframework.boot' version '3.3.4' // latest stable
+	id 'io.spring.dependency-management' version '1.1.6'
 }
 
 group = 'com.test'
@@ -19,11 +19,42 @@ repositories {
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	// --- Core Spring Boot ---
 	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	// --- Database ---
+	runtimeOnly 'org.postgresql:postgresql'
+
+	// --- LLM Integration (OpenAI client) ---
+	implementation 'com.theokanning.openai-gpt3-java:service:0.18.2'
+
+	// --- PDF Parsing ---
+	implementation 'org.apache.pdfbox:pdfbox:2.0.30'
+
+	// --- Retry / Async Support ---
+	implementation 'org.springframework.retry:spring-retry'
+	implementation 'org.springframework.boot:spring-boot-starter-aop' // required by spring-retry
+
+	// --- Optional: Vector DB client (Chroma/Qdrant) ---
+	implementation 'org.apache.httpcomponents.client5:httpclient5:5.3.1'
+
+	// --- Lombok ---
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	// --- JSON / Utilities ---
+	implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+	// --- Optional: Redis for caching ---
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
+	// --- Optional: OpenAPI docs ---
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'
+
+	// --- Testing ---
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('test') {
